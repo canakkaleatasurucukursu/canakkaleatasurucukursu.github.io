@@ -47,3 +47,45 @@ function markSection(){
 }
 addEventListener('scroll',markSection,{passive:true});
 markSection();
+
+function setupSlider(){
+ const slider = $('.slider');
+ const slides = [...slider.querySelectorAll('.hero')];
+ const dots = [...slider.querySelectorAll('.slide-controls button:not(.playback)')];
+ const playback = slider.querySelector('.playback');
+ let current = 0, timer, start;
+ let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+ function schedule(){
+  clearTimeout(timer);
+  playback.textContent = paused ? '▶' : 'Ⅱ';
+  playback.setAttribute('aria-label', paused ? 'Geçişleri başlat' : 'Geçişleri duraklat');
+  if(!paused && !document.hidden) timer = setTimeout(()=>show(current+1), 7500);
+ }
+ function show(index){
+  current = (index + slides.length) % slides.length;
+  slides.forEach((slide,i)=>{
+   slide.inert = i !== current;
+   slide.classList.toggle('active',i === current);
+   dots[i].setAttribute('aria-current',String(i === current));
+  });
+  schedule();
+ }
+ dots.forEach((dot,i)=>dot.onclick=()=>show(i));
+ playback.onclick=()=>{paused=!paused; schedule()};
+ slider.addEventListener('focusin',event=>{
+  if(event.target.closest('.hero')){paused=true; schedule()}
+ });
+ slider.addEventListener('touchstart',event=>{
+  start = event.touches.length===1 ? event.touches[0] : null;
+ },{passive:true});
+ slider.addEventListener('touchend',event=>{
+  if(!start) return;
+  const end = event.changedTouches[0], dx = end.clientX-start.clientX;
+  if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(end.clientY-start.clientY)) show(current+(dx<0?1:-1));
+  start=null;
+ });
+ document.addEventListener('visibilitychange',schedule);
+ schedule();
+}
+setupSlider();

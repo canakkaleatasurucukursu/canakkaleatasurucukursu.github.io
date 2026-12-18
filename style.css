@@ -72,3 +72,24 @@ button:not([hidden]):is(#cards button){display:block;align-content:start}
  .hero .wrap{padding:34px 0 10px}
  .cover{order:1;width:100%;mask-image:linear-gradient(transparent,#000 15%)}
 }
+
+.slider{display:grid;position:relative;background:#071932;color:white;touch-action:pan-y pinch-zoom}
+.slider .hero{grid-area:1/1;opacity:0;transition:opacity .65s ease;pointer-events:none}
+.slider .active{opacity:1;pointer-events:auto;z-index:1}
+.promo h2{font-size:min(5.3vw,88px);line-height:1.06;letter-spacing:-.05em;margin:20px 0;color:white;font-weight:800}
+.promo .cover{object-position:center}
+.promo .arrow{transform:rotate(-45deg)}
+.slide-controls{position:absolute;z-index:2;bottom:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;background:#041329dc;border:1px solid #ffffff40;border-radius:30px;padding:0 6px}
+.slide-controls button{width:36px;height:38px;display:grid;place-items:center;font-weight:800;font-size:14px}
+.slide-controls button:not(.playback):after{content:"";background:#ffffff99;width:9px;height:9px;border-radius:8px}
+.slide-controls button[aria-current=true]:after{width:27px;background:#ff3548}
+.slider :focus-visible{outline:3px solid white;outline-offset:-3px}
+@media(min-width:761px) and (max-width:1100px){
+ .slider .hero .wrap{padding-bottom:58px}
+}
+@media(max-width:760px){
+ .slider .cover{aspect-ratio:4/3;height:auto;margin-top:auto}
+ .slider .hero .wrap{margin-block:0}
+ .promo h2{font-size:clamp(36px,11vw,66px);margin:17px 0}
+}
+@media(prefers-reduced-motion:reduce){.slider .hero{transition:none}}
