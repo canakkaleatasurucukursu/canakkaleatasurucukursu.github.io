@@ -61,18 +61,18 @@ function setupSlider(){
  }
  reel.addEventListener('focus',pauseForVideo);
  window.addEventListener('blur',()=>setTimeout(pauseForVideo,0));
- const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
- let paused = reducedMotion.matches;
+ let paused = false;
 
  function schedule(){
   clearTimeout(timer);
+  document.body.classList.toggle('effects-paused', paused);
   playback.textContent = paused ? '▶' : 'Ⅱ';
-  playback.setAttribute('aria-label', paused ? 'Geçişleri başlat' : 'Geçişleri duraklat');
+  playback.setAttribute('aria-label', paused ? 'Slayt ve kar efektlerini başlat' : 'Slayt ve kar efektlerini duraklat');
   if(!paused && !document.hidden) timer = setTimeout(()=>show(current+1), slides[current].contains(reel) ? 12000 : 3000);
  }
  function show(index){
   const next = (index + slides.length) % slides.length;
-  if(next !== current && !reducedMotion.matches){
+  if(next !== current && !paused){
    logo.animate([
     {opacity:0,transform:'scale(.9)',easing:'ease-in-out'},
     {opacity:1,transform:'scale(1)',offset:.33},

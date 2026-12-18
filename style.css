@@ -94,7 +94,7 @@ button:not([hidden]):is(#cards button){display:block;align-content:start}
  .slider .hero .wrap{margin-block:0}
  .promo h2{font-size:clamp(36px,11vw,66px);margin:17px 0}
 }
-@media(prefers-reduced-motion:reduce){.slider .hero{transition:none}}
+.effects-paused .slider .hero{transition:none}
 
 .slider .reel{display:grid;place-items:center;z-index:2;mask-image:none}
 .reel iframe{position:absolute;width:100%;height:100%;border:0;border-radius:14px;background:white}
@@ -124,4 +124,4 @@ button:not([hidden]):is(#cards button){display:block;align-content:start}
  75%{transform:translate(var(--drift),75vh)}
  100%{transform:translate(0,calc(100vh + 20px))}
 }
-@media(prefers-reduced-motion:reduce){.snow{display:none}}
+.effects-paused .snow{display:none}
