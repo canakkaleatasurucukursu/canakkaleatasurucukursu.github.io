@@ -74,9 +74,9 @@ button:not([hidden]):is(#cards button){display:block;align-content:start}
 }
 
 .slider{display:grid;position:relative;background:#071932;color:white;touch-action:pan-y pinch-zoom}
-.slider .hero{grid-area:1/1;opacity:0;transition:opacity .65s ease;pointer-events:none}
+.slider .hero{grid-area:1/1;opacity:0;transition:opacity 1s ease-in-out;pointer-events:none}
 .slider .active{opacity:1;pointer-events:auto;z-index:1}
-.slide-logo{position:absolute;z-index:2;inset:0;margin:auto;width:clamp(80px,9vw,124px);border-radius:50%;border:3px solid white;box-shadow:0 6px 30px #00142a66;opacity:0;pointer-events:none}
+.slide-logo{position:absolute;z-index:2;inset:0;margin:auto;width:clamp(108px,12vw,158px);border-radius:50%;border:4px solid white;box-shadow:0 0 0 6px #ffffff38,0 8px 36px #00142a99;opacity:0;pointer-events:none}
 @media(max-width:760px){.slide-logo{top:auto;bottom:37.5vw;translate:0 50%}}
 .promo h2{font-size:min(5.3vw,88px);line-height:1.06;letter-spacing:-.05em;margin:20px 0;color:white;font-weight:800}
 .promo .cover{object-position:center}

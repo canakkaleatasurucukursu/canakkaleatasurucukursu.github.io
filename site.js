@@ -68,11 +68,11 @@ function setupSlider(){
   const next = (index + slides.length) % slides.length;
   if(next !== current && !reducedMotion.matches){
    logo.animate([
-    {opacity:0,transform:'scale(.76)'},
-    {opacity:1,transform:'scale(1)',offset:.35},
-    {opacity:1,transform:'scale(1.03)',offset:.62},
-    {opacity:0,transform:'scale(1.16)'}
-   ],{duration:700,easing:'ease-in-out'});
+    {opacity:0,transform:'scale(.9)',easing:'ease-in-out'},
+    {opacity:1,transform:'scale(1)',offset:.33},
+    {opacity:1,transform:'scale(1.02)',offset:.65,easing:'ease-in-out'},
+    {opacity:0,transform:'scale(1.08)'}
+   ],{duration:1100});
   }
   current = next;
   slides.forEach((slide,i)=>{
