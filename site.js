@@ -56,16 +56,22 @@ function setupSlider(){
  let current = 0, timer, start;
  const logo = slider.querySelector('.slide-logo');
  const reel = slider.querySelector('.reel iframe');
- function pauseForVideo(){
-  if(document.activeElement === reel){paused=true; schedule()}
- }
- reel.addEventListener('focus',pauseForVideo);
- window.addEventListener('blur',()=>setTimeout(pauseForVideo,0));
+ const loadVideo = slider.querySelector('.load-video');
+ loadVideo.onclick=()=>{
+  paused=true;
+  schedule();
+  loadVideo.hidden=true;
+  reel.hidden=false;
+  reel.src=reel.dataset.src;
+  reel.focus();
+ };
  let paused = false;
 
  function schedule(){
   clearTimeout(timer);
+  const stop = paused || document.hidden;
   document.body.classList.toggle('effects-paused', paused);
+  setSnowRunning(!stop);
   playback.textContent = paused ? '▶' : 'Ⅱ';
   playback.setAttribute('aria-label', paused ? 'Slayt ve kar efektlerini başlat' : 'Slayt ve kar efektlerini duraklat');
   if(!paused && !document.hidden) timer = setTimeout(()=>show(current+1), slides[current].contains(reel) ? 12000 : 3000);
@@ -80,10 +86,10 @@ function setupSlider(){
     {opacity:0,transform:'scale(1.08)'}
    ],{duration:1100});
   }
-  if(slides[next].contains(reel)){
-   if(!reel.hasAttribute('src')) reel.src = reel.dataset.src;
-  }else if(reel.hasAttribute('src')){
+  if(!slides[next].contains(reel) && !reel.hidden){
    reel.removeAttribute('src');
+   reel.hidden=true;
+   loadVideo.hidden=false;
   }
   current = next;
   slides.forEach((slide,i)=>{
@@ -110,25 +116,77 @@ function setupSlider(){
  document.addEventListener('visibilitychange',schedule);
  schedule();
 }
+const setSnowRunning = setupSnow();
 setupSlider();
 
 function setupSnow(){
  const snow = document.createElement('div');
  snow.className = 'snow';
  snow.setAttribute('aria-hidden','true');
- const count = Math.min(90, Math.max(30, Math.round(innerWidth / 17)));
- for(let i=0; i<count; i++){
-  const flake = document.createElement('span');
-  const depth = Math.random();
-  const duration = 21 - depth * 11 + Math.random() * 4;
-  flake.style.left = Math.random() * 100 + '%';
-  flake.style.width = 2 + depth * 4 + 'px';
-  flake.style.opacity = .35 + depth * .55;
-  flake.style.setProperty('--drift', (Math.random() - .5) * 110 + 'px');
-  flake.style.animationDuration = duration + 's';
-  flake.style.animationDelay = -Math.random() * duration + 's';
-  snow.append(flake);
- }
  document.body.append(snow);
+ const flakes=[];
+ let width, height, frame, last;
+ function resize(){
+  width=innerWidth;
+  height=innerHeight;
+  const count=Math.min(72,Math.max(24,Math.round(width/21)));
+  while(flakes.length>count) flakes.pop().el.remove();
+  while(flakes.length<count){
+   const el=document.createElement('i');
+   const depth=Math.random();
+   const size=12+depth*12;
+   el.style.width=el.style.height=size+'px';
+   el.style.opacity=.5+depth*.45;
+   snow.append(el);
+   flakes.push({el,size,x:Math.random()*width,y:Math.random()*height,
+    phase:Math.random()*6.28,speed:32+depth*44,vx:0,vy:0});
+  }
+  for(const f of flakes){f.x%=width; f.y%=height}
+ }
+ resize();
+ window.addEventListener('resize',resize);
+ function scatter(x,y){
+  if(!frame) return;
+  for(const f of flakes){
+   const dx=f.x-x, dy=f.y-y;
+   const distance=Math.hypot(dx,dy);
+   if(distance>=120) continue;
+   const force=380*(1-distance/120);
+   f.vx=force*dx/(distance||1);
+   f.vy=force*dy/(distance||1)-90;
+  }
+ }
+ for(const type of ['pointerdown','pointermove']){
+  window.addEventListener(type,e=>scatter(e.clientX,e.clientY),{passive:true});
+ }
+ // Native scrolling can cancel pointer events on touchscreens.
+ window.addEventListener('touchmove',e=>{
+  for(const t of e.touches) scatter(t.clientX,t.clientY);
+ },{passive:true});
+ function draw(now){
+  const dt=Math.min((now-last)/1000,.05);
+  last=now;
+  const decay=Math.exp(-4*dt);
+  for(const f of flakes){
+   f.vx*=decay;
+   f.vy*=decay;
+   f.x+=(Math.sin(now*.001+f.phase)*17+f.vx)*dt;
+   f.y+=(f.speed+f.vy)*dt;
+   if(f.y>height+24){f.y=-24; f.x=Math.random()*width}
+   if(f.x < -24) f.x=width+24;
+   if(f.x > width+24) f.x=-24;
+   const angle=f.phase+now*.00045;
+   f.el.style.transform=`translate3d(${f.x-f.size/2}px,${f.y-f.size/2}px,0) rotate(${angle}rad)`;
+  }
+  frame=requestAnimationFrame(draw);
+ }
+ return running=>{
+  if(!running){
+   cancelAnimationFrame(frame);
+   frame=null;
+  }else if(!frame){
+   last=performance.now();
+   frame=requestAnimationFrame(draw);
+  }
+ };
 }
-setupSnow();

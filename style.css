@@ -97,33 +97,27 @@ button:not([hidden]):is(#cards button){display:block;align-content:start}
 .effects-paused .slider .hero{transition:none}
 
 .slider .reel{display:grid;place-items:center;z-index:2;mask-image:none}
-.reel iframe{position:absolute;width:100%;height:100%;border:0;border-radius:14px;background:white}
+.reel :is(iframe,.load-video){position:absolute;width:100%;height:100%;border:0;border-radius:14px;background:white}
 @media(min-width:761px){
  .slide-logo{left:38%;aspect-ratio:1;object-fit:cover}
  .registration.active{min-height:500px}
  .registration:after{display:none}
  .registration .reel{width:52%;top:3%;height:94%}
- .reel iframe{width:clamp(300px,30vw,540px)}
+ .reel :is(iframe,.load-video){width:clamp(300px,30vw,540px)}
 }
 @media(max-width:760px){
  .slider .reel{position:relative}
  .slider .registration.active .reel{height:min(740px,calc(125vw + 270px));aspect-ratio:auto}
  .slider:has(.registration.active) .slide-logo{bottom:min(399px,calc(62.5vw + 164px))}
- .reel iframe{width:min(100%,360px);height:calc(100% - 58px);top:0}
+ .reel :is(iframe,.load-video){width:min(100%,360px);height:calc(100% - 58px);top:0}
 }
 
+.reel .load-video{display:grid;place-items:center;overflow:hidden;padding:0;cursor:pointer}
+.load-video img{position:absolute;width:100%;height:100%;object-fit:cover}
+.load-video strong{position:relative;padding:14px 22px;border-radius:30px;background:var(--red);color:white;font:700 16px Manrope,sans-serif}
+.reel [hidden]{display:none}
 .snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:10}
-.snow span{
- position:absolute;top:-10px;aspect-ratio:1;border-radius:50%;
- background:white;box-shadow:0 0 3px #70a8dba6;
- animation:snowfall linear infinite;
-}
-@keyframes snowfall{
- 25%{transform:translate(var(--drift),25vh)}
- 50%{transform:translate(0,50vh)}
- 75%{transform:translate(var(--drift),75vh)}
- 100%{transform:translate(0,calc(100vh + 20px))}
-}
+.snow i{position:absolute;top:0;left:0;background:url(assets/crystal.svg) center/contain no-repeat;filter:drop-shadow(0 1px 1px #356b9a88)}
 .effects-paused .snow{display:none}
 
 .credit{border-top:1px solid #ffffff30;padding:20px 0;text-align:center;font-size:14px;color:#c3ccda}
