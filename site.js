@@ -54,16 +54,27 @@ function setupSlider(){
  const dots = [...slider.querySelectorAll('.slide-controls button:not(.playback)')];
  const playback = slider.querySelector('.playback');
  let current = 0, timer, start;
- let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const logo = slider.querySelector('.slide-logo');
+ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+ let paused = reducedMotion.matches;
 
  function schedule(){
   clearTimeout(timer);
   playback.textContent = paused ? '▶' : 'Ⅱ';
   playback.setAttribute('aria-label', paused ? 'Geçişleri başlat' : 'Geçişleri duraklat');
-  if(!paused && !document.hidden) timer = setTimeout(()=>show(current+1), 7500);
+  if(!paused && !document.hidden) timer = setTimeout(()=>show(current+1), 3000);
  }
  function show(index){
-  current = (index + slides.length) % slides.length;
+  const next = (index + slides.length) % slides.length;
+  if(next !== current && !reducedMotion.matches){
+   logo.animate([
+    {opacity:0,transform:'scale(.76)'},
+    {opacity:1,transform:'scale(1)',offset:.35},
+    {opacity:1,transform:'scale(1.03)',offset:.62},
+    {opacity:0,transform:'scale(1.16)'}
+   ],{duration:700,easing:'ease-in-out'});
+  }
+  current = next;
   slides.forEach((slide,i)=>{
    slide.inert = i !== current;
    slide.classList.toggle('active',i === current);
