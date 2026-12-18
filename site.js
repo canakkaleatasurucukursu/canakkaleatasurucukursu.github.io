@@ -55,6 +55,12 @@ function setupSlider(){
  const playback = slider.querySelector('.playback');
  let current = 0, timer, start;
  const logo = slider.querySelector('.slide-logo');
+ const reel = slider.querySelector('.reel iframe');
+ function pauseForVideo(){
+  if(document.activeElement === reel){paused=true; schedule()}
+ }
+ reel.addEventListener('focus',pauseForVideo);
+ window.addEventListener('blur',()=>setTimeout(pauseForVideo,0));
  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
  let paused = reducedMotion.matches;
 
@@ -62,7 +68,7 @@ function setupSlider(){
   clearTimeout(timer);
   playback.textContent = paused ? '▶' : 'Ⅱ';
   playback.setAttribute('aria-label', paused ? 'Geçişleri başlat' : 'Geçişleri duraklat');
-  if(!paused && !document.hidden) timer = setTimeout(()=>show(current+1), 3000);
+  if(!paused && !document.hidden) timer = setTimeout(()=>show(current+1), slides[current].contains(reel) ? 12000 : 3000);
  }
  function show(index){
   const next = (index + slides.length) % slides.length;
@@ -73,6 +79,11 @@ function setupSlider(){
     {opacity:1,transform:'scale(1.02)',offset:.65,easing:'ease-in-out'},
     {opacity:0,transform:'scale(1.08)'}
    ],{duration:1100});
+  }
+  if(slides[next].contains(reel)){
+   if(!reel.hasAttribute('src')) reel.src = reel.dataset.src;
+  }else if(reel.hasAttribute('src')){
+   reel.removeAttribute('src');
   }
   current = next;
   slides.forEach((slide,i)=>{
@@ -100,3 +111,24 @@ function setupSlider(){
  schedule();
 }
 setupSlider();
+
+function setupSnow(){
+ const snow = document.createElement('div');
+ snow.className = 'snow';
+ snow.setAttribute('aria-hidden','true');
+ const count = Math.min(90, Math.max(30, Math.round(innerWidth / 17)));
+ for(let i=0; i<count; i++){
+  const flake = document.createElement('span');
+  const depth = Math.random();
+  const duration = 21 - depth * 11 + Math.random() * 4;
+  flake.style.left = Math.random() * 100 + '%';
+  flake.style.width = 2 + depth * 4 + 'px';
+  flake.style.opacity = .35 + depth * .55;
+  flake.style.setProperty('--drift', (Math.random() - .5) * 110 + 'px');
+  flake.style.animationDuration = duration + 's';
+  flake.style.animationDelay = -Math.random() * duration + 's';
+  snow.append(flake);
+ }
+ document.body.append(snow);
+}
+setupSnow();
