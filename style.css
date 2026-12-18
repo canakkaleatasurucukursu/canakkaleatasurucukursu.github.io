@@ -41,13 +41,17 @@ button:not([hidden]):is(#cards button){display:block;align-content:start}
 .brand img{border-radius:8px}
 .brand span{border:0;padding-left:2px;font-size:12px}
 .hero{position:relative;isolation:isolate;overflow:hidden}
-.cover{position:absolute;right:0;top:0;width:56%;height:100%;object-fit:cover;object-position:center 72%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 25%)}
+
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;font-weight:800}
 .gallery img{width:100%;aspect-ratio:1.32;object-fit:cover;object-position:center bottom;border-radius:16px;display:block;margin-bottom:12px}
 .gallery a:hover{color:var(--red)}
 #sss{border-top:1px solid #ddd}
 @media(min-width:761px) and (max-width:1250px){.hero p{max-width:40vw}.wide{display:none}.actions{gap:8px}.actions .btn{padding:0 12px;font-size:14px}.actions button{min-width:120px}}
-@media(max-width:760px){.brand img{width:56px;height:56px}.brand span{font-size:9px}.hero .wrap{padding-bottom:88vw}.cover{width:100%;height:94vw;top:auto;bottom:0;mask-image:linear-gradient(transparent,#000 30%)}.gallery{grid-template-columns:1fr;gap:28px}}
+@media(max-width:760px){.brand img{width:56px;height:56px}.brand span{font-size:9px}.gallery{grid-template-columns:1fr;gap:28px}}
 @media(max-width:380px){.brand span{display:block;font-size:8px}}
 .gallery a:last-child img{object-position:center 65%}
-.cover{object-position:center bottom;height:auto;aspect-ratio:1.2;top:auto;bottom:0;max-height:100%;mask-image:linear-gradient(90deg,transparent,#000 20%),linear-gradient(transparent,#000 10%);mask-composite:intersect}@media(max-width:760px){.cover{mask-image:linear-gradient(transparent,#000 18%)}.hero .wrap{padding-bottom:79vw}}
+
+/* Keep the entire car in the lower 52% of the portrait photo visible. */
+.cover{position:absolute;right:max(4.5vw,calc(50% - 660px));top:50%;transform:translateY(-50%);width:min(51vw,690px);height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center bottom;border-radius:22px}
+@media(min-width:761px){.hero{min-height:clamp(460px,44vw,615px)}.hero .wrap{padding-block:40px}.hero p{max-width:min(39vw,510px)}.wide{display:none}}
+@media(max-width:760px){.hero{flex-direction:column}.hero .wrap{padding-bottom:26px}.cover{position:static;transform:none;order:1;width:89%;margin:0 auto 6vw;border-radius:15px}}
