@@ -1,12 +1,9 @@
 const $ = s => document.querySelector(s);
-const classes = [
- ['B','Manuel otomobil','Debriyaj kontrolü, vites geçişleri ve park manevralarını manuel otomobilde çalış.'],
- ['B Otomatik','Otomatik otomobil','Otomatik vitesli otomobilde hız kontrolü, şerit takibi ve park pratiği yap.'],
- ['A1','Motosiklet','Hafif motosikletle denge, kalkış ve kontrollü frenlemeyi öğren.'],
- ['A2','Manuel motosiklet','Orta güçte motosikletle vites geçişlerini ve viraj tekniğini çalış.'],
- ['A2 Otomatik','Otomatik motosiklet','Otomatik motosikletle düşük hızda denge ve manevra pratiği yap.'],
- ['A','Motosiklet','Yüksek güçlü motosikletle gaz kontrolü ve güvenli frenleme üzerine çalış.']
-];
+const cards = [...document.querySelectorAll('#cards button')];
+const classes = cards.map(card => [
+ card.querySelector('b').textContent.replace(' Sınıfı',''),
+ card.lastChild.textContent, card.dataset.info
+]);
 const dialog = $('dialog'), choice = $('#choice');
 function showInfo(){
  $('#info').textContent = classes[choice.value]?.[2] || 'Sana uygun sınıfı belirlemek için kursla görüşebilirsin.';
@@ -19,11 +16,7 @@ function openForm(index){
 choice.add(new Option('Henüz karar vermedim','-1'));
 classes.forEach(([name,type],index)=>{
  choice.add(new Option(name+' · '+type,index));
- const card=document.createElement('button');
- card.innerHTML='<i></i><i></i><b>'+name+' Sınıfı</b>'+type;
- if(index>=2) card.className='motor';
- card.onclick=()=>openForm(index);
- $('#cards').append(card);
+ cards[index].onclick=()=>openForm(index);
 });
 choice.onchange=showInfo;
 $('#apply').onclick=()=>openForm(-1);

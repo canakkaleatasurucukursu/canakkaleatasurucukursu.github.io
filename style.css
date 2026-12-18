@@ -51,7 +51,24 @@ button:not([hidden]):is(#cards button){display:block;align-content:start}
 @media(max-width:380px){.brand span{display:block;font-size:8px}}
 .gallery a:last-child img{object-position:center 65%}
 
-/* Keep the entire car in the landscape photo visible. */
-.cover{position:absolute;right:max(4.5vw,calc(50% - 660px));top:50%;transform:translateY(-50%);width:min(51vw,690px);height:auto;aspect-ratio:4/3;object-fit:contain;object-position:center bottom;border-radius:22px}
-@media(min-width:761px){.hero{min-height:clamp(460px,44vw,615px)}.hero .wrap{padding-block:40px}.hero p{max-width:min(39vw,510px)}.wide{display:none}}
-@media(max-width:760px){.hero{flex-direction:column}.hero .wrap{padding-bottom:26px}.cover{position:static;transform:none;order:1;width:89%;margin:0 auto 6vw;border-radius:15px}}
+
+/* Keep the car in the right-hand image. Extend the scenery behind the text. */
+.hero{min-height:0}
+.hero .wrap{position:relative;z-index:1}
+.cover{display:block;height:auto;object-fit:cover;object-position:center bottom}
+@media(min-width:761px){
+ .hero{min-height:46.5vw;background:#071932}
+ .cover{position:absolute;inset:0 0 0 auto;width:62%;height:100%}
+ .hero:after{content:"";position:absolute;inset:0}
+ .hero:after{background:linear-gradient(90deg,#05152a 0%,#071932 38%,#07193255 50%,transparent 66%)}
+ .hero .wrap{padding-block:30px;width:90%;max-width:1600px}
+ .hero p{max-width:min(39vw,510px)}.wide{display:none}
+}
+@media(min-width:761px) and (max-width:1000px){
+ .hero .wrap{padding-block:20px}h1{margin:14px 0}.actions{margin-top:18px}.hero p{font-size:16px}.actions .btn{height:44px}
+}
+@media(max-width:760px){
+ .hero{flex-direction:column}
+ .hero .wrap{padding:34px 0 10px}
+ .cover{order:1;width:100%;mask-image:linear-gradient(transparent,#000 15%)}
+}
