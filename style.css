@@ -125,3 +125,7 @@ button:not([hidden]):is(#cards button){display:block;align-content:start}
  100%{transform:translate(0,calc(100vh + 20px))}
 }
 .effects-paused .snow{display:none}
+
+.credit{border-top:1px solid #ffffff30;padding:20px 0;text-align:center;font-size:14px;color:#c3ccda}
+.credit a{color:white;font-weight:700}
+.credit a:is(:hover,:focus-visible){color:white;text-decoration:underline;text-underline-offset:4px}
